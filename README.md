@@ -3,6 +3,8 @@
 ## php artisan make:model Aset -mcr
 ## php artisan make:model MutasiAset -mcr
 
+## php artisan make:seeder UserSeeder
+## php artisan db:seed
 ## php artisan migrate:fresh --seed
 
 ## php artisan make:middleware CheckRole
