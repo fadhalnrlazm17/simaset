@@ -32,11 +32,19 @@ Route::middleware('auth')->group(function () {
         ]);
     })->name('dashboard');
 
-    // Route khusus Admin & Operator (Bisa mengelola master data & transaksi)
+    // 🌟 ROUTE UNTUK SEMUA ROLE (Admin, Operator, Viewer)
+    Route::middleware('role:admin,operator,viewer')->group(function () {
+        // Viewer hanya boleh melihat index aset
+        Route::get('/aset', [AsetController::class, 'index'])->name('aset.index');
+    });
+
+    // 🔒 ROUTE KHUSUS ADMIN & OPERATOR
     Route::middleware('role:admin,operator')->group(function () {
         Route::resource('kategori-aset', KategoriAsetController::class);
         Route::resource('lokasi', LokasiController::class);
-        Route::resource('aset', AsetController::class);
         Route::resource('mutasi-aset', MutasiAsetController::class);
+
+        // Daftarkan resource aset, tapi KECUALIKAN method index karena sudah dideklarasikan di atas
+        Route::resource('aset', AsetController::class)->except(['index']);
     });
 });

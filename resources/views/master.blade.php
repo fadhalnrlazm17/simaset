@@ -18,19 +18,21 @@
                 <a href="{{ route('dashboard') }}" class="nav-link text-white">Dashboard</a>
             </li>
 
+            <li class="nav-item mt-3 px-3"><small class="text-white-50 fw-bold">INFORMASI</small></li>
+            <li class="nav-item">
+                <a href="{{ route('aset.index') }}" class="nav-link text-white">Daftar Aset</a>
+            </li>
+
             @if(auth()->user()->role === 'admin' || auth()->user()->role === 'operator')
-                <li class="nav-item mt-3"><small class="text-muted">MASTER DATA</small></li>
+                <li class="nav-item mt-3 px-3"><small class="text-white-50 fw-bold">MASTER DATA</small></li>
                 <li class="nav-item">
                     <a href="{{ route('kategori-aset.index') }}" class="nav-link text-white">Kategori Aset</a>
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('lokasi.index') }}" class="nav-link text-white">Lokasi</a>
                 </li>
-                <li class="nav-item">
-                    <a href="{{ route('aset.index') }}" class="nav-link text-white">Data Aset</a>
-                </li>
 
-                <li class="nav-item mt-3"><small class="text-muted">TRANSAKSI</small></li>
+                <li class="nav-item mt-3 px-3"><small class="text-white-50 fw-bold">TRANSAKSI</small></li>
                 <li class="nav-item">
                     <a href="{{ route('mutasi-aset.index') }}" class="nav-link text-white">Mutasi Aset</a>
                 </li>
